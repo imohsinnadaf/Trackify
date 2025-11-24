@@ -1,0 +1,296 @@
+/* Preview image (screenshot): /mnt/data/localhost_5173_.png */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* keeps header near top; change to center if you want perfect vertical centering */
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(180deg, #f0f6ff 0%, #eef3f9 45%, #dfe9f5 100%);
+    color: #1f3346;
+}
+
+/* App container */
+.App {
+    width: 100%;
+    max-width: 900px;
+    margin: 42px auto;
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;  /* centers all inner content horizontally */
+    text-align: center;   /* centers text */
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(250,250,255,0.75));
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(13, 46, 77, 0.12), inset 0 1px 0 rgba(255,255,255,0.6);
+    border: 1px solid rgba(29,78,216,0.06);
+}
+
+/* Header */
+header {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 8px 0;
+    font-size: 38px;
+    font-weight: 800;
+    /* modern colorful heading */
+    background: linear-gradient(90deg, #123a8a 0%, #2563eb 45%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.5px;
+}
+
+header p {
+    margin: 0;
+    color: #4b647a;
+    font-size: 14px;
+}
+
+/* Form area */
+.task-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px auto;
+    justify-content: center;
+    width: 100%;
+}
+
+#inp {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1 1 420px;
+    min-width: 250px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #ffffff, #f7fbff);
+    border: 1px solid rgba(34,197,94,0.06);
+    box-shadow: 0 6px 18px rgba(2,6,23,0.06);
+    transition: all 0.25s ease;
+}
+
+#inp:focus-within {
+    border-color: rgba(37,99,235,0.22);
+    box-shadow: 0 10px 30px rgba(37,99,235,0.09);
+    transform: translateY(-1px);
+}
+
+#inp input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 15px;
+    color: #16324f;
+}
+
+#inp input::placeholder {
+    color: #4b647a; /* Change this to a color that contrasts with the background */
+    font-weight: 600;
+}
+
+#inp button {
+    border: 0;
+    background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+    color: #ffffff;
+    padding: 10px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 6px 18px rgba(37,99,235,0.24);
+    transition: all 0.18s ease;
+}
+
+#inp button:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 12px 30px rgba(37,99,235,0.2);
+}
+
+#btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+#btns select {
+    padding: 10px 14px;
+    border: 1px solid rgba(2,6,23,0.06);
+    border-radius: 10px;
+    background: linear-gradient(180deg, #ffffff, #f4fbff);
+    color: #1f3346;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+    transition: all 0.18s ease;
+}
+
+#btns select:hover {
+    border-color: rgba(37,99,235,0.18);
+}
+
+/* Task list */
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin: 22px auto;
+    width: 100%;
+}
+
+.task-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.8), rgba(250,255,255,0.65));
+    box-shadow: 0 6px 20px rgba(12,34,67,0.04);
+    transition: all 0.2s ease;
+    margin: 12px auto;
+    max-width: 100%;
+    border-left: 6px solid transparent; /* will tint this for emphasis */
+}
+
+/* subtle colored accents for different priorities — uses small text content visual only */
+.task-list li[data-priority="High"] { border-left-color: #ef4444; }
+.task-list li[data-priority="Medium"] { border-left-color: #f59e0b; }
+.task-list li[data-priority="Low"] { border-left-color: #10b981; }
+
+.task-list li:hover {
+    box-shadow: 0 12px 30px rgba(10,30,60,0.08);
+    transform: translateY(-3px);
+}
+
+.task-list li.completed {
+    text-decoration: line-through;
+    opacity: 0.65;
+    background: linear-gradient(180deg, #fbfbfc, #f4f7fb);
+}
+
+.task-list li > div:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.task-list span {
+    font-weight: 600;
+    color: #0f1724;
+}
+
+.task-list small {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    background: linear-gradient(90deg, rgba(37,99,235,0.08), rgba(6,182,212,0.06));
+    color: #12406a;
+    font-weight: 600;
+}
+
+.task-list button {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    transition: all 0.15s ease;
+}
+
+/* first action (Complete/Undo) as accent button */
+.task-list button:first-of-type {
+    color: #065f46;
+    background: linear-gradient(180deg, rgba(16,185,129,0.09), rgba(5,150,105,0.06));
+}
+.task-list button:first-of-type:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(180deg, rgba(16,185,129,0.14), rgba(5,150,105,0.1));
+}
+
+/* delete button more prominent and red */
+.task-list button:last-of-type {
+    color: #b91c1c;
+    background: linear-gradient(180deg, rgba(239,68,68,0.06), rgba(220,38,38,0.04));
+}
+.task-list button:last-of-type:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(180deg, rgba(239,68,68,0.12), rgba(220,38,38,0.08));
+}
+
+/* Progress tracker */
+.progress-tracker {
+    margin-top: 28px;
+    padding: 22px;
+    width: 100%;
+    background: linear-gradient(180deg, #ffffff, #f8fbff);
+    border-radius: 12px;
+    box-shadow: 0 6px 22px rgba(8,30,66,0.04);
+}
+
+.progress-tracker p {
+    margin: 0 0 12px 0;
+    font-weight: 700;
+    color: #123a53;
+}
+
+.progress-bar {
+    height: 12px;
+    background: rgba(2,6,23,0.06);
+    border-radius: 999px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.progress {
+    height: 100%;
+    background: linear-gradient(90deg, #06b6d4 0%, #2563eb 50%, #7c3aed 100%);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+}
+
+.clear-btn {
+    margin-top: 24px;
+    background: linear-gradient(135deg, #ef4444 0%, #fb7185 100%);
+    color: #ffffff;
+    border: 0;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 8px 22px rgba(239, 68, 68, 0.18);
+    transition: all 0.18s ease;
+    display: inline-block;
+}
+
+.clear-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px rgba(239, 68, 68, 0.22);
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+    .App {
+        padding: 22px 18px;
+        margin: 18px;
+    }
+
+    header h1 { font-size: 28px; }
+    #inp { flex: 1 1 220px; }
+    .task-list li { padding: 14px; }
+}
